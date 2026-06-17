@@ -1,0 +1,129 @@
+{
+  "name": "git-bundle-transport",
+  "displayName": "Git Bundle Transport",
+  "description": "Makes it easier to exchange Git branches through .bundle files in a shared folder.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitBundleTransport.openPanel",
+        "title": "Git Bundle: Open Panel"
+      },
+      {
+        "command": "gitBundleTransport.exportAll",
+        "title": "Git Bundle: Export Current Project State"
+      },
+      {
+        "command": "gitBundleTransport.importBranchFromBundle",
+        "title": "Git Bundle: Import Branch from Bundle"
+      },
+      {
+        "command": "gitBundleTransport.exportCurrentBranch",
+        "title": "Git Bundle: Export Current Branch"
+      },
+      {
+        "command": "gitBundleTransport.cloneFromBundle",
+        "title": "Git Bundle: Clone from Bundle"
+      },
+      {
+        "command": "gitBundleTransport.fetchAndMergeBundle",
+        "title": "Git Bundle: Fetch and Merge Bundle"
+      },
+      {
+        "command": "gitBundleTransport.fetchBundle",
+        "title": "Git Bundle: Fetch Bundle Only"
+      },
+      {
+        "command": "gitBundleTransport.openSharedFolder",
+        "title": "Git Bundle: Open Shared Folder"
+      }
+    ],
+    "views": {
+      "gitBundleTransport": [
+        {
+          "id": "gitBundleTransport.panel",
+          "name": "Git Bundle Transport",
+          "type": "webview"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitBundleTransport",
+          "title": "Bundles",
+          "icon": "media/bundle.svg"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "gitBundleTransport.openPanel",
+        "key": "ctrl+alt+shift+b",
+        "mac": "cmd+alt+shift+b",
+        "when": "!inputFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Git Bundle Transport",
+      "properties": {
+        "gitBundleTransport.sharedFolder": {
+          "type": "string",
+          "default": "",
+          "description": "Shared folder used to read and write .bundle files."
+        },
+        "gitBundleTransport.cloneDestinationFolder": {
+          "type": "string",
+          "default": "",
+          "description": "Default folder where new clones will be created. When empty, the extension asks for each clone."
+        },
+        "gitBundleTransport.bundleNameTemplate": {
+          "type": "string",
+          "default": "${repo}-${branch}-${date}-${time}.bundle",
+          "description": "Template for the exported bundle name. Variables: ${repo}, ${branch}, ${date}, ${time}."
+        },
+        "gitBundleTransport.includeTagsOnExport": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include tags when exporting the current branch to a bundle."
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "gitBundleTransport.openPanel"
+        },
+        {
+          "command": "gitBundleTransport.exportAll"
+        },
+        {
+          "command": "gitBundleTransport.importBranchFromBundle"
+        },
+        {
+          "command": "gitBundleTransport.exportCurrentBranch"
+        },
+        {
+          "command": "gitBundleTransport.cloneFromBundle"
+        },
+        {
+          "command": "gitBundleTransport.fetchAndMergeBundle"
+        },
+        {
+          "command": "gitBundleTransport.fetchBundle"
+        },
+        {
+          "command": "gitBundleTransport.openSharedFolder"
+        }
+      ]
+    }
+  }
+}
